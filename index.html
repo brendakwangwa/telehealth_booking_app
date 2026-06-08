@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeleHealth Booking App</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #0f172a;
+        display: flex;
+        justify-content: center;
+        padding: 30px;
+      }
+      .container {
+        background: white;
+        width: 500px;
+        padding: 20px;
+        border-radius: 12px;
+      }
+      h1 {
+        text-align: center;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      .appointment {
+        background: #e2e8f0;
+        padding: 10px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .delete {
+        background: crimson;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Telehealth Booking</h1>
+      <input id="patient" placeholder="Patient Name" />
+      <select id="doctor">
+        <option value="">Select doctor</option>
+        <option>Dr Smith</option>
+        <option>Dr Shumba</option>
+        <option>Dr Marozhe</option>
+      </select>
+      <input id="time" type="datetime-local" />
+      <button id="bookBtn">Book appointment></button>
+      <div id="list"></div>
+    </div>
+    <script>
+      //select elements
+      const patient = document.getElementById("patient");
+      const doctor = document.getElementById("doctor");
+      const time = document.getElementById("time");
+      const bookBtn = document.getElementById("bookBtn");
+      const list = document.getElementById("list");
+      //store appointments
+      let appointments = [];
+      //click event
+      bookBtn.addEventListener("click", bookAppointment);
+      function bookAppointment() {
+        const newAppointment = {
+          patient: patient.value,
+          doctor: doctor.value,
+          time: time.value,
+        };
+        //validation
+        if (
+          newAppointment.patient === "" ||
+          newAppointment.doctor === "" ||
+          newAppointment.time === ""
+        ) {
+          alert("Please fill all fields");
+          return;
+        }
+        appointments.push(newAppointment);
+        renderAppointments();
+        patient.value = "";
+        doctor.value = "";
+        time.value = "";
+      }
+      function renderAppointments() {
+        list.innerHTML = "";
+        appointments.forEach((appt, index) => {
+          const div = document.createElement("div");
+          div.classList.add("appointment");
+          div.innerHTML = `<div>
+                    <strong>${appt.patient}</strong><br>
+                        ${appt.doctor}<br>
+                        ${appt.time}
+                        </div>
+                        <button class="delete">X</button>`;
+          const deleteBtn = div.querySelector(".delete");
+          deleteBtn.addEventListener("click", () => {
+            appointments.splice(index, 1);
+            renderAppointments();
+          });
+          list.appendChild(div);
+        });
+      }
+    </script>
+  </body>
+</html>
